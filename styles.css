@@ -1,0 +1,248 @@
+/* CSS custom properties for maintainability */
+:root {
+  --color-primary: #d4736a; /* dusty rose — buttons & accents */
+  --color-primary-hover: #b85c54;
+  --color-secondary: #3d6b4f; /* deep jungle green — headings */
+  --color-secondary-hover: #2d5039;
+  --color-header-bg: #f7dde0; /* soft blush pink */
+  --color-hero-bg: #fceef0; /* lightest blush */
+  --color-border: #e8b4b8;
+  --color-text: #2c2c2c;
+  --color-text-muted: #555555;
+  --color-white: #ffffff;
+  --font-family: Georgia, "Times New Roman", serif;
+  --max-width: 1280px;
+}
+
+/* Box-sizing reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Reset default styles */
+body,
+h1,
+h2,
+p,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+/* Global styles */
+body {
+  font-family: var(--font-family);
+  background-color: #f9f0f1;
+  color: var(--color-text);
+}
+
+/* Reusable inner wrapper for max-width constraint */
+.inner {
+  max-width: var(--max-width);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 40px;
+  padding-right: 40px;
+}
+
+/* Header styles */
+header {
+  background-color: var(--color-header-bg);
+  padding: 20px 0;
+  width: 100%;
+}
+
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 4px;
+}
+
+nav a {
+  color: var(--color-text);
+  text-decoration: none;
+  padding: 10px;
+  border-radius: 5px;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+  display: inline-block;
+}
+
+nav a:hover {
+  background-color: var(--color-secondary-hover);
+  color: var(--color-white);
+}
+
+/* Visible focus styles for keyboard navigation */
+nav a:focus-visible,
+#signup input[type="email"]:focus-visible,
+#signup button:focus-visible {
+  outline: 3px solid var(--color-secondary);
+  outline-offset: 2px;
+}
+
+/* Hero section styles */
+#hero {
+  background-color: var(--color-hero-bg);
+  padding: 100px 0;
+  text-align: center;
+}
+
+#hero h1 {
+  font-size: 48px;
+  color: var(--color-secondary);
+}
+
+#hero p {
+  font-size: 24px;
+  color: var(--color-text);
+  margin-top: 20px;
+}
+
+#hero img {
+  max-width: 100%;
+  margin-top: 40px;
+}
+
+/* About section styles */
+#about {
+  background-color: var(--color-white);
+  margin-top: 40px;
+}
+
+#about .inner {
+  padding-top: 60px;
+  padding-bottom: 60px;
+}
+
+#about h2 {
+  font-size: 32px;
+  color: var(--color-secondary);
+}
+
+#about p {
+  font-size: 18px;
+  color: var(--color-text);
+  line-height: 1.5;
+  margin-top: 20px;
+}
+
+#about ul {
+  list-style: disc;
+  margin-top: 20px;
+  padding-left: 24px;
+}
+
+#about li {
+  font-size: 18px;
+  color: var(--color-text);
+  margin-bottom: 10px;
+}
+
+/* Sign-up section styles */
+#signup {
+  background-color: var(--color-white);
+  margin-top: 40px;
+}
+
+#signup .inner {
+  padding-top: 60px;
+  padding-bottom: 60px;
+}
+
+#signup h2 {
+  font-size: 32px;
+  color: var(--color-secondary);
+}
+
+#signup form {
+  display: flex;
+  flex-direction: column;
+  margin-top: 20px;
+  max-width: 400px;
+  gap: 10px;
+}
+
+#signup label {
+  font-size: 16px;
+  color: var(--color-text);
+  font-weight: bold;
+}
+
+#signup input[type="email"] {
+  padding: 10px;
+  border: 1.5px solid var(--color-border);
+  border-radius: 5px;
+  font-size: 16px;
+  font-family: var(--font-family);
+}
+
+#signup button[type="submit"] {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+  font-family: var(--font-family);
+  transition: background-color 0.3s ease;
+}
+
+#signup button[type="submit"]:hover {
+  background-color: var(--color-primary-hover);
+}
+
+/* Footer styles */
+footer {
+  background-color: var(--color-header-bg);
+  margin-top: 40px;
+  padding: 20px 0;
+  width: 100%;
+  text-align: center;
+}
+
+footer p {
+  font-size: 16px;
+  color: var(--color-text);
+}
+
+/* Media queries for responsive design */
+@media (max-width: 1280px) {
+  .inner {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .inner {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  #hero {
+    padding: 60px 0;
+  }
+
+  #hero h1 {
+    font-size: 36px;
+  }
+
+  #hero p {
+    font-size: 18px;
+  }
+
+  #about .inner,
+  #signup .inner {
+    padding-top: 32px;
+    padding-bottom: 32px;
+  }
+
+  nav ul {
+    flex-wrap: wrap;
+  }
+}
