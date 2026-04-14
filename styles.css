@@ -1,17 +1,19 @@
 /* CSS custom properties for maintainability */
 :root {
-  --color-primary: #d4736a; /* dusty rose — buttons & accents */
+  --color-primary: #d4736a;
   --color-primary-hover: #b85c54;
-  --color-secondary: #3d6b4f; /* deep jungle green — headings */
+  --color-secondary: #3d6b4f;
   --color-secondary-hover: #2d5039;
-  --color-header-bg: #f7dde0; /* soft blush pink */
-  --color-hero-bg: #fceef0; /* lightest blush */
+  --color-header-bg: #f7dde0;
+  --color-hero-bg: #fceef0;
   --color-border: #e8b4b8;
   --color-text: #2c2c2c;
   --color-text-muted: #555555;
   --color-white: #ffffff;
   --font-family: Georgia, "Times New Roman", serif;
   --max-width: 1280px;
+  --section-padding-v: 60px;
+  --section-gap: 40px;
 }
 
 /* Box-sizing reset */
@@ -38,7 +40,7 @@ body {
   color: var(--color-text);
 }
 
-/* Reusable inner wrapper for max-width constraint */
+/* Max-width inner wrapper */
 .inner {
   max-width: var(--max-width);
   margin-left: auto;
@@ -47,7 +49,44 @@ body {
   padding-right: 40px;
 }
 
-/* Header styles */
+/* ─── Shared section styles ─────────────────────────────────── */
+
+section {
+  background-color: var(--color-white);
+  margin-top: var(--section-gap);
+}
+
+section .inner {
+  padding-top: var(--section-padding-v);
+  padding-bottom: var(--section-padding-v);
+}
+
+section h2 {
+  font-size: 32px;
+  color: var(--color-secondary);
+}
+
+section p {
+  font-size: 18px;
+  color: var(--color-text);
+  line-height: 1.5;
+  margin-top: 20px;
+}
+
+section ul {
+  list-style: disc;
+  margin-top: 20px;
+  padding-left: 24px;
+}
+
+section li {
+  font-size: 18px;
+  color: var(--color-text);
+  margin-bottom: 10px;
+}
+
+/* ─── Header ────────────────────────────────────────────────── */
+
 header {
   background-color: var(--color-header-bg);
   padding: 20px 0;
@@ -65,10 +104,10 @@ nav a {
   text-decoration: none;
   padding: 10px;
   border-radius: 5px;
+  display: inline-block;
   transition:
     background-color 0.3s ease,
     color 0.3s ease;
-  display: inline-block;
 }
 
 nav a:hover {
@@ -76,19 +115,22 @@ nav a:hover {
   color: var(--color-white);
 }
 
-/* Visible focus styles for keyboard navigation */
+/* ─── Focus styles ──────────────────────────────────────────── */
+
 nav a:focus-visible,
-#signup input[type="email"]:focus-visible,
-#signup button:focus-visible {
+input:focus-visible,
+button:focus-visible {
   outline: 3px solid var(--color-secondary);
   outline-offset: 2px;
 }
 
-/* Hero section styles */
+/* ─── Hero ──────────────────────────────────────────────────── */
+
 #hero {
   background-color: var(--color-hero-bg);
   padding: 100px 0;
   text-align: center;
+  margin-top: 0;
 }
 
 #hero h1 {
@@ -98,7 +140,6 @@ nav a:focus-visible,
 
 #hero p {
   font-size: 24px;
-  color: var(--color-text);
   margin-top: 20px;
 }
 
@@ -107,56 +148,7 @@ nav a:focus-visible,
   margin-top: 40px;
 }
 
-/* About section styles */
-#about {
-  background-color: var(--color-white);
-  margin-top: 40px;
-}
-
-#about .inner {
-  padding-top: 60px;
-  padding-bottom: 60px;
-}
-
-#about h2 {
-  font-size: 32px;
-  color: var(--color-secondary);
-}
-
-#about p {
-  font-size: 18px;
-  color: var(--color-text);
-  line-height: 1.5;
-  margin-top: 20px;
-}
-
-#about ul {
-  list-style: disc;
-  margin-top: 20px;
-  padding-left: 24px;
-}
-
-#about li {
-  font-size: 18px;
-  color: var(--color-text);
-  margin-bottom: 10px;
-}
-
-/* Sign-up section styles */
-#signup {
-  background-color: var(--color-white);
-  margin-top: 40px;
-}
-
-#signup .inner {
-  padding-top: 60px;
-  padding-bottom: 60px;
-}
-
-#signup h2 {
-  font-size: 32px;
-  color: var(--color-secondary);
-}
+/* ─── Signup form ───────────────────────────────────────────── */
 
 #signup form {
   display: flex;
@@ -168,7 +160,6 @@ nav a:focus-visible,
 
 #signup label {
   font-size: 16px;
-  color: var(--color-text);
   font-weight: bold;
 }
 
@@ -196,12 +187,12 @@ nav a:focus-visible,
   background-color: var(--color-primary-hover);
 }
 
-/* Footer styles */
+/* ─── Footer ────────────────────────────────────────────────── */
+
 footer {
   background-color: var(--color-header-bg);
-  margin-top: 40px;
+  margin-top: var(--section-gap);
   padding: 20px 0;
-  width: 100%;
   text-align: center;
 }
 
@@ -210,7 +201,8 @@ footer p {
   color: var(--color-text);
 }
 
-/* Media queries for responsive design */
+/* ─── Media queries ─────────────────────────────────────────── */
+
 @media (max-width: 1280px) {
   .inner {
     padding-left: 24px;
@@ -219,6 +211,11 @@ footer p {
 }
 
 @media (max-width: 768px) {
+  :root {
+    --section-padding-v: 32px;
+    --section-gap: 24px;
+  }
+
   .inner {
     padding-left: 16px;
     padding-right: 16px;
@@ -234,12 +231,6 @@ footer p {
 
   #hero p {
     font-size: 18px;
-  }
-
-  #about .inner,
-  #signup .inner {
-    padding-top: 32px;
-    padding-bottom: 32px;
   }
 
   nav ul {
