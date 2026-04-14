@@ -1,4 +1,4 @@
-/* CSS custom properties for maintainability */
+/* ─── Light mode (default) ──────────────────────────────────── */
 :root {
   --color-primary: #d4736a;
   --color-primary-hover: #b85c54;
@@ -6,6 +6,8 @@
   --color-secondary-hover: #2d5039;
   --color-header-bg: #f7dde0;
   --color-hero-bg: #fceef0;
+  --color-section-bg: #ffffff;
+  --color-page-bg: #f9f0f1;
   --color-border: #e8b4b8;
   --color-text: #2c2c2c;
   --color-text-muted: #555555;
@@ -16,14 +18,46 @@
   --section-gap: 40px;
 }
 
-/* Box-sizing reset */
+/* ─── Dark mode ─────────────────────────────────────────────── */
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Dusty rose shifted darker and more muted for dark bg */
+    --color-primary: #c4796e;
+    --color-primary-hover: #a85f55;
+
+    /* Jungle green lightened so it reads clearly on dark bg */
+    --color-secondary: #6aab82;
+    --color-secondary-hover: #82bc96;
+
+    /* Deep muted plum — echoes the pink palette in dark */
+    --color-header-bg: #2e1f22;
+
+    /* Slightly lighter dark surface for hero */
+    --color-hero-bg: #38272b;
+
+    /* Dark surfaces for sections */
+    --color-section-bg: #251a1c;
+
+    /* Page background — deepest tone */
+    --color-page-bg: #1a1113;
+
+    /* Soft dusty rose border, visible but not harsh */
+    --color-border: #6b4045;
+
+    --color-text: #f0e6e8;
+    --color-text-muted: #b89fa3;
+    --color-white: #f0e6e8;
+  }
+}
+
+/* ─── Box-sizing reset ──────────────────────────────────────── */
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
 
-/* Reset default styles */
+/* ─── Default reset ─────────────────────────────────────────── */
 body,
 h1,
 h2,
@@ -33,14 +67,14 @@ ul {
   padding: 0;
 }
 
-/* Global styles */
+/* ─── Global styles ─────────────────────────────────────────── */
 body {
   font-family: var(--font-family);
-  background-color: #f9f0f1;
+  background-color: var(--color-page-bg);
   color: var(--color-text);
 }
 
-/* Max-width inner wrapper */
+/* ─── Max-width inner wrapper ───────────────────────────────── */
 .inner {
   max-width: var(--max-width);
   margin-left: auto;
@@ -52,7 +86,7 @@ body {
 /* ─── Shared section styles ─────────────────────────────────── */
 
 section {
-  background-color: var(--color-white);
+  background-color: var(--color-section-bg);
   margin-top: var(--section-gap);
 }
 
@@ -112,7 +146,7 @@ nav a {
 
 nav a:hover {
   background-color: var(--color-secondary-hover);
-  color: var(--color-white);
+  color: var(--color-page-bg);
 }
 
 /* ─── Focus styles ──────────────────────────────────────────── */
@@ -161,14 +195,21 @@ button:focus-visible {
 #signup label {
   font-size: 16px;
   font-weight: bold;
+  color: var(--color-text);
 }
 
 #signup input[type="email"] {
   padding: 10px;
+  background-color: var(--color-page-bg);
   border: 1.5px solid var(--color-border);
   border-radius: 5px;
   font-size: 16px;
   font-family: var(--font-family);
+  color: var(--color-text);
+}
+
+#signup input[type="email"]::placeholder {
+  color: var(--color-text-muted);
 }
 
 #signup button[type="submit"] {
