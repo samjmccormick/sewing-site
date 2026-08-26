@@ -27,16 +27,24 @@
     />
     <meta name="twitter:image" content="https://example.com/hero-image.jpg" />
     <link rel="icon" href="favicon.ico" type="image/x-icon" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
     <header>
       <div class="inner">
+        <a class="brand" href="#hero">Hand Sewn Clothing</a>
         <nav aria-label="Main navigation">
           <ul>
-            <li><a href="#hero">Home</a></li>
             <li><a href="#about">About</a></li>
-            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#gallery">Swatches</a></li>
             <li><a href="#signup">Sign Up</a></li>
             <li><a href="shop.html">Shop</a></li>
           </ul>
@@ -44,70 +52,177 @@
       </div>
     </header>
 
-    <section id="hero">
-      <div class="inner">
-        <h1>Welcome to Hand Sewn Clothing</h1>
-        <p>Handcrafted clothing made with love.</p>
-        <img
-          src="hero-image.jpg"
-          alt="A collection of beautifully hand-sewn garments displayed on a rack"
-        />
+    <div class="quilt-wrapper" id="quiltWrapper">
+      <div class="quilt-stage">
+        <div class="quilt-grid" aria-hidden="true">
+          <span class="patch patch--rose" style="--tx:-59.8vw;--ty:-53.8vh;--tr:43.7deg;--dl:0.0s"></span>
+          <span class="patch patch--green" style="--tx:-43.8vw;--ty:-65.6vh;--tr:-37.0deg;--dl:0.015s"></span>
+          <span class="patch patch--gold" style="--tx:-17.2vw;--ty:-77.4vh;--tr:30.3deg;--dl:0.03s"></span>
+          <span class="patch patch--denim" style="--tx:12.0vw;--ty:-53.8vh;--tr:-30.3deg;--dl:0.045s"></span>
+          <span class="patch patch--plum" style="--tx:43.8vw;--ty:-65.6vh;--tr:37.0deg;--dl:0.0s"></span>
+          <span class="patch patch--rose" style="--tx:86.0vw;--ty:-77.4vh;--tr:-43.7deg;--dl:0.015s"></span>
+          <span class="patch patch--gold" style="--tx:-72.9vw;--ty:-21.9vh;--tr:-33.7deg;--dl:0.015s"></span>
+          <span class="patch patch--denim" style="--tx:-51.6vw;--ty:-25.8vh;--tr:27.0deg;--dl:0.03s"></span>
+          <span class="patch patch--plum" style="--tx:-12.0vw;--ty:-17.9vh;--tr:-20.3deg;--dl:0.045s"></span>
+          <span class="patch patch--rose" style="--tx:14.6vw;--ty:-21.9vh;--tr:20.3deg;--dl:0.0s"></span>
+          <span class="patch patch--green" style="--tx:51.6vw;--ty:-25.8vh;--tr:-27.0deg;--dl:0.015s"></span>
+          <span class="patch patch--gold" style="--tx:59.8vw;--ty:-17.9vh;--tr:33.7deg;--dl:0.03s"></span>
+          <span class="patch patch--plum" style="--tx:-86.0vw;--ty:25.8vh;--tr:33.7deg;--dl:0.03s"></span>
+          <span class="patch patch--rose" style="--tx:-35.9vw;--ty:17.9vh;--tr:-27.0deg;--dl:0.045s"></span>
+          <span class="patch patch--green" style="--tx:-14.6vw;--ty:21.9vh;--tr:20.3deg;--dl:0.0s"></span>
+          <span class="patch patch--gold" style="--tx:17.2vw;--ty:25.8vh;--tr:-20.3deg;--dl:0.015s"></span>
+          <span class="patch patch--denim" style="--tx:35.9vw;--ty:17.9vh;--tr:27.0deg;--dl:0.03s"></span>
+          <span class="patch patch--plum" style="--tx:72.9vw;--ty:21.9vh;--tr:-33.7deg;--dl:0.045s"></span>
+          <span class="patch patch--green" style="--tx:-59.8vw;--ty:53.8vh;--tr:-43.7deg;--dl:0.045s"></span>
+          <span class="patch patch--gold" style="--tx:-43.8vw;--ty:65.6vh;--tr:37.0deg;--dl:0.0s"></span>
+          <span class="patch patch--denim" style="--tx:-17.2vw;--ty:77.4vh;--tr:-30.3deg;--dl:0.015s"></span>
+          <span class="patch patch--plum" style="--tx:12.0vw;--ty:53.8vh;--tr:30.3deg;--dl:0.03s"></span>
+          <span class="patch patch--rose" style="--tx:43.8vw;--ty:65.6vh;--tr:-37.0deg;--dl:0.045s"></span>
+          <span class="patch patch--green" style="--tx:86.0vw;--ty:77.4vh;--tr:43.7deg;--dl:0.0s"></span>
+        </div>
+        <div class="quilt-caption">
+          <p class="eyebrow">Est. one stitch at a time</p>
+          <h1>Hand Sewn Clothing</h1>
+        </div>
+        <div class="quilt-scroll-cue" aria-hidden="true">
+          <span></span>
+          Scroll
+        </div>
       </div>
-    </section>
+    </div>
 
-    <section id="about">
-      <div class="inner">
-        <h2>About Us</h2>
-        <p>
-          We are a small personal business dedicated to creating unique and
-          beautiful hand-sewn clothing. Our mission is to provide high-quality,
-          personalized pieces that reflect our customers' individual styles.
-        </p>
-        <p>Meet our team:</p>
-        <ul>
-          <li>John Doe - Founder and Designer</li>
-          <li>Jane Smith - Sewing Expert</li>
-        </ul>
-      </div>
-    </section>
+    <main id="main">
+      <section id="hero">
+        <div class="inner">
+          <div class="hero-copy">
+            <p class="eyebrow">Handmade, start to finish</p>
+            <h2>Clothing cut and stitched by hand, piece by piece.</h2>
+            <p>
+              Every garment we make starts as loose fabric on a table, not a
+              factory line. We pattern, cut, and sew each piece ourselves, so
+              what you get fits like it was made for you — because it was.
+            </p>
+            <div class="hero-actions">
+              <a class="btn" href="shop.html">Visit the shop</a>
+              <a class="btn btn--outline" href="#about">Meet the makers</a>
+            </div>
+          </div>
+          <div class="hero-media">
+            <img
+              src="hero-image.jpg"
+              alt="A collection of beautifully hand-sewn garments displayed on a rack"
+            />
+          </div>
+        </div>
+      </section>
 
-    <section id="gallery">
-      <div class="inner">
-        <h2>About Us</h2>
-        <p>
-          We are a small personal business dedicated to creating unique and
-          beautiful hand-sewn clothing. Our mission is to provide high-quality,
-          personalized pieces that reflect our customers' individual styles.
-        </p>
-        <p>Meet our team:</p>
-        <ul>
-          <li>John Doe - Founder and Designer</li>
-          <li>Jane Smith - Sewing Expert</li>
-        </ul>
-      </div>
-    </section>
+      <section id="about">
+        <div class="inner">
+          <p class="eyebrow">About us</p>
+          <h2>A small studio, sewn together by hand</h2>
+          <div class="about-grid">
+            <p>
+              We're a small, personal business dedicated to creating unique,
+              beautifully made clothing. No mass production, no shortcuts —
+              just careful pattern work, quality fabric, and pieces built to
+              reflect the person wearing them. If something doesn't fit right,
+              we'll work with you until it does.
+            </p>
+            <ul class="care-tag-list">
+              <li class="care-tag">
+                <span class="role">Founder &amp; Designer</span>
+                <span class="name">John Doe</span>
+              </li>
+              <li class="care-tag">
+                <span class="role">Sewing Expert</span>
+                <span class="name">Jane Smith</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
 
-    <section id="signup">
-      <div class="inner">
-        <h2>Sign Up for Updates</h2>
-        <form action="signup.php" method="POST">
-          <label for="email">Email Address</label>
-          <input
-            type="email"
-            id="email"
-            name="email"
-            placeholder="you@example.com"
-            required
-          />
-          <button type="submit">Sign Up</button>
-        </form>
-      </div>
-    </section>
+      <section id="gallery">
+        <div class="inner">
+          <p class="eyebrow">From the workroom</p>
+          <h2>Swatches we're working with</h2>
+          <p>
+            A few of the fabrics currently on the cutting table — each one
+            picked for how it wears, not just how it looks.
+          </p>
+          <div class="swatch-grid">
+            <div class="swatch-card">
+              <div class="swatch-fabric patch--rose"></div>
+              <div class="swatch-body">
+                <p class="eyebrow">Rust Rose</p>
+                <h3>Brushed Cotton</h3>
+                <p>Soft-brushed weave with a warm, faded-red finish.</p>
+              </div>
+            </div>
+            <div class="swatch-card">
+              <div class="swatch-fabric patch--green"></div>
+              <div class="swatch-body">
+                <p class="eyebrow">Jungle Green</p>
+                <h3>Heavyweight Canvas</h3>
+                <p>Durable canvas built for jackets and structured pieces.</p>
+              </div>
+            </div>
+            <div class="swatch-card">
+              <div class="swatch-fabric patch--gold"></div>
+              <div class="swatch-body">
+                <p class="eyebrow">Marigold</p>
+                <h3>Cotton Twill</h3>
+                <p>A warm gold twill with just enough drape for shirting.</p>
+              </div>
+            </div>
+            <div class="swatch-card">
+              <div class="swatch-fabric patch--denim"></div>
+              <div class="swatch-body">
+                <p class="eyebrow">Ridge Denim</p>
+                <h3>Washed Denim</h3>
+                <p>Mid-weight, pre-washed denim that softens with wear.</p>
+              </div>
+            </div>
+            <div class="swatch-card">
+              <div class="swatch-fabric patch--plum"></div>
+              <div class="swatch-body">
+                <p class="eyebrow">Dusk Plum</p>
+                <h3>Brushed Wool</h3>
+                <p>A cozy mid-weight wool for cooler-weather layers.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="signup">
+        <div class="inner">
+          <p class="eyebrow">Stay in the loop</p>
+          <h2>Sign up for updates</h2>
+          <p>New pieces, restocks, and the occasional look behind the seams.</p>
+          <form action="signup.php" method="POST">
+            <div class="field">
+              <label for="email">Email address</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="you@example.com"
+                required
+              />
+            </div>
+            <button class="btn" type="submit">Sign up</button>
+          </form>
+        </div>
+      </section>
+    </main>
 
     <footer>
       <div class="inner">
         <p>&copy; 2026 Hand Sewn Clothing. All rights reserved.</p>
       </div>
     </footer>
+
+    <script src="site.js"></script>
   </body>
 </html>

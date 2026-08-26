@@ -1,80 +1,117 @@
-/* ─── Light mode (default) ──────────────────────────────────── */
+/* ───────────────────────────────────────────────────────────
+   Hand Sewn Clothing — design tokens
+   Palette: five thread colors pulled straight off the quilt.
+   Type: Fraunces (display, a little wonky/handset) + Inter
+   (body) + Space Mono (care-tag labels, eyebrows).
+   ─────────────────────────────────────────────────────────── */
 :root {
-  --color-primary: #d4736a;
-  --color-primary-hover: #b85c54;
-  --color-secondary: #3d6b4f;
-  --color-secondary-hover: #2d5039;
-  --color-header-bg: #f7dde0;
-  --color-hero-bg: #fceef0;
-  --color-section-bg: #ffffff;
-  --color-page-bg: #f9f0f1;
-  --color-border: #e8b4b8;
-  --color-text: #2c2c2c;
-  --color-text-muted: #555555;
-  --color-white: #ffffff;
-  --font-family: Georgia, "Times New Roman", serif;
+  /* thread colors */
+  --color-rose: #c1584b;
+  --color-rose-deep: #9a4237;
+  --color-green: #2f5240;
+  --color-green-bright: #4f7a63;
+  --color-gold: #cf9a3a;
+  --color-gold-deep: #a8752a;
+  --color-denim: #3f6280;
+  --color-denim-deep: #2d4a63;
+  --color-plum: #7a4f68;
+  --color-plum-deep: #5e3b50;
+
+  --color-primary: var(--color-rose);
+  --color-primary-hover: var(--color-rose-deep);
+  --color-secondary: var(--color-green);
+  --color-secondary-hover: #24402f;
+
+  /* surfaces */
+  --color-page-bg: #f3edE1;
+  --color-hero-bg: #efe6d3;
+  --color-section-bg: #fbf8f2;
+  --color-header-bg: rgba(243, 237, 225, 0.82);
+  --color-border: #ddccae;
+  --color-text: #292019;
+  --color-text-muted: #675c4f;
+  --color-white: #fffdf8;
+
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "Space Mono", "Courier New", monospace;
+
   --max-width: 1280px;
-  --section-padding-v: 60px;
-  --section-gap: 40px;
+  --section-padding-v: clamp(56px, 9vw, 108px);
+  --radius: 14px;
+  --quilt-progress: 0;
 }
 
-/* ─── Dark mode ─────────────────────────────────────────────── */
 @media (prefers-color-scheme: dark) {
   :root {
-    /* Dusty rose shifted darker and more muted for dark bg */
-    --color-primary: #c4796e;
-    --color-primary-hover: #a85f55;
+    --color-rose: #d98a7d;
+    --color-rose-deep: #e3a89d;
+    --color-green: #7cb896;
+    --color-green-bright: #9bcbad;
+    --color-gold: #e2b356;
+    --color-gold-deep: #edc879;
+    --color-denim: #7ba3c2;
+    --color-denim-deep: #9bbdd6;
+    --color-plum: #b083a0;
+    --color-plum-deep: #c79fbb;
 
-    /* Jungle green lightened so it reads clearly on dark bg */
-    --color-secondary: #6aab82;
-    --color-secondary-hover: #82bc96;
+    --color-primary: var(--color-rose);
+    --color-primary-hover: var(--color-rose-deep);
+    --color-secondary: var(--color-green);
+    --color-secondary-hover: #9bcbad;
 
-    /* Deep muted plum — echoes the pink palette in dark */
-    --color-header-bg: #2e1f22;
-
-    /* Slightly lighter dark surface for hero */
-    --color-hero-bg: #38272b;
-
-    /* Dark surfaces for sections */
-    --color-section-bg: #251a1c;
-
-    /* Page background — deepest tone */
-    --color-page-bg: #1a1113;
-
-    /* Soft dusty rose border, visible but not harsh */
-    --color-border: #6b4045;
-
-    --color-text: #f0e6e8;
-    --color-text-muted: #b89fa3;
-    --color-white: #f0e6e8;
+    --color-page-bg: #191411;
+    --color-hero-bg: #211a16;
+    --color-section-bg: #1e1713;
+    --color-header-bg: rgba(25, 20, 17, 0.82);
+    --color-border: #4a3d31;
+    --color-text: #f1e9dd;
+    --color-text-muted: #b8a996;
+    --color-white: #f1e9dd;
   }
 }
 
-/* ─── Box-sizing reset ──────────────────────────────────────── */
+/* ─── Reset ──────────────────────────────────────────────── */
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
 
-/* ─── Default reset ─────────────────────────────────────────── */
 body,
 h1,
 h2,
+h3,
 p,
-ul {
+ul,
+figure {
   margin: 0;
   padding: 0;
 }
 
-/* ─── Global styles ─────────────────────────────────────────── */
-body {
-  font-family: var(--font-family);
-  background-color: var(--color-page-bg);
-  color: var(--color-text);
+html {
+  scroll-behavior: smooth;
 }
 
-/* ─── Max-width inner wrapper ───────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-page-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
 .inner {
   max-width: var(--max-width);
   margin-left: auto;
@@ -83,11 +120,337 @@ body {
   padding-right: 40px;
 }
 
-/* ─── Shared section styles ─────────────────────────────────── */
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  background: var(--color-secondary);
+  color: var(--color-white);
+  padding: 10px 16px;
+  border-radius: 6px;
+  z-index: 1000;
+  transition: top 0.2s ease;
+}
 
+.skip-link:focus {
+  top: 12px;
+}
+
+/* ─── Eyebrows / care-tag labels ─────────────────────────── */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-secondary);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 18px;
+  height: 1px;
+  background: currentColor;
+  display: inline-block;
+}
+
+/* ─── Headings ───────────────────────────────────────────── */
+h1 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.6rem, 6vw, 4.4rem);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  color: var(--color-secondary);
+  line-height: 1.12;
+}
+
+h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.25rem;
+  color: var(--color-secondary);
+}
+
+section p {
+  font-size: 1.05rem;
+  color: var(--color-text);
+  max-width: 62ch;
+}
+
+section ul {
+  list-style: none;
+  margin-top: 24px;
+  padding: 0;
+}
+
+/* ─── Buttons ────────────────────────────────────────────── */
+.btn {
+  --btn-bg: var(--color-primary);
+  --btn-bg-hover: var(--color-primary-hover);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--btn-bg);
+  color: var(--color-white);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 13px 26px;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 3px var(--color-page-bg), inset 0 0 0 4px rgba(255, 255, 255, 0.5);
+  transition:
+    background-color 0.25s ease,
+    transform 0.2s ease;
+}
+
+.btn:hover {
+  background: var(--btn-bg-hover);
+  transform: translateY(-2px);
+}
+
+.btn--outline {
+  --btn-bg: transparent;
+  --btn-bg-hover: var(--color-secondary);
+  color: var(--color-secondary);
+  box-shadow: inset 0 0 0 2px var(--color-secondary);
+}
+
+.btn--outline:hover {
+  color: var(--color-white);
+}
+
+/* ─── Focus styles ───────────────────────────────────────── */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--color-secondary);
+  outline-offset: 3px;
+}
+
+/* ─── Header ─────────────────────────────────────────────── */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  width: 100%;
+  background: var(--color-header-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s ease;
+}
+
+header.is-scrolled {
+  border-bottom-color: var(--color-border);
+}
+
+header .inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 16px;
+  padding-bottom: 16px;
+}
+
+.brand {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.15rem;
+  color: var(--color-secondary);
+  text-decoration: none;
+}
+
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 4px;
+  padding: 0;
+}
+
+nav a {
+  color: var(--color-text);
+  text-decoration: none;
+  padding: 9px 14px;
+  border-radius: 999px;
+  display: inline-block;
+  font-size: 0.95rem;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+nav a:hover {
+  background-color: var(--color-secondary);
+  color: var(--color-white);
+}
+
+/* ─── Quilt splash (signature moment) ────────────────────── */
+.quilt-wrapper {
+  position: relative;
+  height: 220vh;
+}
+
+.quilt-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-hero-bg);
+}
+
+.quilt-grid {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  padding: 4px;
+  gap: 4px;
+}
+
+.patch {
+  position: relative;
+  border-radius: 8px;
+  opacity: calc(1 - var(--quilt-progress));
+  transform: translate(
+      calc(var(--tx) * var(--quilt-progress)),
+      calc(var(--ty) * var(--quilt-progress))
+    )
+    rotate(calc(var(--tr) * var(--quilt-progress)));
+  will-change: transform, opacity;
+}
+
+.patch::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1.5px dashed rgba(255, 255, 255, 0.5);
+  border-radius: 5px;
+  pointer-events: none;
+}
+
+.patch--rose {
+  background: linear-gradient(135deg, var(--color-rose) 55%, var(--color-rose-deep) 55%);
+}
+.patch--green {
+  background: linear-gradient(135deg, var(--color-green) 55%, #1e3a2b 55%);
+}
+.patch--gold {
+  background: linear-gradient(135deg, var(--color-gold) 55%, var(--color-gold-deep) 55%);
+}
+.patch--denim {
+  background: linear-gradient(135deg, var(--color-denim) 55%, var(--color-denim-deep) 55%);
+}
+.patch--plum {
+  background: linear-gradient(135deg, var(--color-plum) 55%, var(--color-plum-deep) 55%);
+}
+
+.quilt-caption {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 0 24px;
+  opacity: clamp(0, calc(1 - var(--quilt-progress) * 1.7), 1);
+  transform: translateY(calc(var(--quilt-progress) * -30px));
+}
+
+.quilt-caption .eyebrow {
+  justify-content: center;
+  color: var(--color-white);
+  margin-bottom: 18px;
+}
+
+.quilt-caption h1 {
+  color: var(--color-white);
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.25);
+}
+
+.quilt-scroll-cue {
+  position: absolute;
+  bottom: 36px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-white);
+  opacity: clamp(0, calc(1 - var(--quilt-progress) * 3), 0.85);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.quilt-scroll-cue span {
+  width: 1px;
+  height: 26px;
+  background: currentColor;
+  animation: quilt-cue-move 1.6s ease-in-out infinite;
+}
+
+@keyframes quilt-cue-move {
+  0%,
+  100% {
+    transform: scaleY(0.4);
+    opacity: 0.4;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quilt-wrapper {
+    height: auto;
+  }
+  .quilt-stage {
+    position: relative;
+    height: 70vh;
+  }
+  .patch {
+    display: none;
+  }
+  .quilt-scroll-cue {
+    display: none;
+  }
+  .quilt-caption {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .quilt-grid {
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(6, 1fr);
+  }
+}
+
+/* ─── Sections (patchwork panels, stitched seams) ────────── */
 section {
   background-color: var(--color-section-bg);
-  margin-top: var(--section-gap);
+}
+
+section + section {
+  border-top: 3px dashed var(--color-border);
 }
 
 section .inner {
@@ -95,116 +458,185 @@ section .inner {
   padding-bottom: var(--section-padding-v);
 }
 
-section h2 {
-  font-size: 32px;
-  color: var(--color-secondary);
-}
-
-section p {
-  font-size: 18px;
-  color: var(--color-text);
-  line-height: 1.5;
-  margin-top: 20px;
-}
-
-section ul {
-  list-style: disc;
-  margin-top: 20px;
-  padding-left: 24px;
-}
-
-section li {
-  font-size: 18px;
-  color: var(--color-text);
-  margin-bottom: 10px;
-}
-
-/* ─── Header ────────────────────────────────────────────────── */
-
-header {
-  background-color: var(--color-header-bg);
-  padding: 20px 0;
-  width: 100%;
-}
-
-nav ul {
-  display: flex;
-  list-style: none;
-  gap: 4px;
-}
-
-nav a {
-  color: var(--color-text);
-  text-decoration: none;
-  padding: 10px;
-  border-radius: 5px;
-  display: inline-block;
-  transition:
-    background-color 0.3s ease,
-    color 0.3s ease;
-}
-
-nav a:hover {
-  background-color: var(--color-secondary-hover);
-  color: var(--color-page-bg);
-}
-
-/* ─── Focus styles ──────────────────────────────────────────── */
-
-nav a:focus-visible,
-input:focus-visible,
-button:focus-visible {
-  outline: 3px solid var(--color-secondary);
-  outline-offset: 2px;
-}
-
-/* ─── Hero ──────────────────────────────────────────────────── */
-
 #hero {
   background-color: var(--color-hero-bg);
-  padding: 100px 0;
-  text-align: center;
+}
+
+#hero .inner {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: clamp(32px, 6vw, 80px);
+  align-items: center;
+}
+
+#hero .hero-copy p {
+  font-size: 1.2rem;
+  color: var(--color-text-muted);
+  margin-top: 18px;
+}
+
+#hero .hero-actions {
+  display: flex;
+  gap: 14px;
+  margin-top: 32px;
+  flex-wrap: wrap;
+}
+
+#hero .hero-media {
+  position: relative;
+}
+
+#hero .hero-media img {
+  border-radius: var(--radius);
+  box-shadow: 0 24px 48px -24px rgba(41, 32, 25, 0.35);
+}
+
+#hero .hero-media::before {
+  content: "";
+  position: absolute;
+  inset: -14px;
+  border: 2px dashed var(--color-primary);
+  border-radius: calc(var(--radius) + 10px);
+  opacity: 0.5;
+  z-index: -1;
+}
+
+@media (max-width: 900px) {
+  #hero .inner {
+    grid-template-columns: 1fr;
+  }
+  #hero .hero-media {
+    order: -1;
+  }
+}
+
+/* ─── About ──────────────────────────────────────────────── */
+#about .about-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: clamp(32px, 6vw, 72px);
+  align-items: start;
   margin-top: 0;
 }
 
-#hero h1 {
-  font-size: 48px;
+.care-tag-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.care-tag {
+  border: 1.5px dashed var(--color-border);
+  border-radius: 10px;
+  padding: 14px 18px;
+  background: var(--color-page-bg);
+}
+
+.care-tag .role {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
   color: var(--color-secondary);
+  display: block;
+  margin-bottom: 4px;
 }
 
-#hero p {
-  font-size: 24px;
-  margin-top: 20px;
+.care-tag .name {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--color-text);
 }
 
-#hero img {
-  max-width: 100%;
+@media (max-width: 900px) {
+  #about .about-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ─── Gallery / swatches ─────────────────────────────────── */
+.swatch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
   margin-top: 40px;
 }
 
-/* ─── Signup form ───────────────────────────────────────────── */
+.swatch-card {
+  background: var(--color-section-bg);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.swatch-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 36px -20px rgba(41, 32, 25, 0.3);
+}
+
+.swatch-fabric {
+  height: 132px;
+  position: relative;
+}
+
+.swatch-fabric::after {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border: 1.5px dashed rgba(255, 255, 255, 0.55);
+  border-radius: 6px;
+}
+
+.swatch-card .swatch-body {
+  padding: 18px 20px 22px;
+}
+
+.swatch-card .eyebrow {
+  margin-bottom: 8px;
+}
+
+.swatch-card p {
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+  margin-top: 8px;
+}
+
+/* ─── Signup ─────────────────────────────────────────────── */
+#signup .inner {
+  max-width: 640px;
+}
 
 #signup form {
   display: flex;
   flex-direction: column;
-  margin-top: 20px;
-  max-width: 400px;
-  gap: 10px;
+  margin-top: 28px;
+  gap: 14px;
 }
 
 #signup label {
-  font-size: 16px;
-  font-weight: bold;
-  color: var(--color-text);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+#signup .field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 #signup input[type="email"] {
-  padding: 10px;
+  padding: 13px 16px;
   background-color: var(--color-page-bg);
-  border: 1.5px solid var(--color-border);
-  border-radius: 5px;
-  font-size: 16px;
-  font-family: var(--font-family);
+  border: 1.5px dashed var(--color-border);
+  border-radius: 10px;
+  font-size: 1rem;
+  font-family: var(--font-body);
   color: var(--color-text);
 }
 
@@ -212,38 +644,24 @@ button:focus-visible {
   color: var(--color-text-muted);
 }
 
-#signup button[type="submit"] {
-  background-color: var(--color-primary);
-  color: var(--color-white);
-  padding: 10px 20px;
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
-  font-size: 16px;
-  font-family: var(--font-family);
-  transition: background-color 0.3s ease;
+#signup .btn {
+  align-self: flex-start;
 }
 
-#signup button[type="submit"]:hover {
-  background-color: var(--color-primary-hover);
-}
-
-/* ─── Footer ────────────────────────────────────────────────── */
-
+/* ─── Footer ─────────────────────────────────────────────── */
 footer {
   background-color: var(--color-header-bg);
-  margin-top: var(--section-gap);
-  padding: 20px 0;
+  border-top: 3px dashed var(--color-border);
+  padding: 28px 0;
   text-align: center;
 }
 
 footer p {
-  font-size: 16px;
-  color: var(--color-text);
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
 }
 
-/* ─── Media queries ─────────────────────────────────────────── */
-
+/* ─── Media queries ──────────────────────────────────────── */
 @media (max-width: 1280px) {
   .inner {
     padding-left: 24px;
@@ -252,29 +670,18 @@ footer p {
 }
 
 @media (max-width: 768px) {
-  :root {
-    --section-padding-v: 32px;
-    --section-gap: 24px;
-  }
-
   .inner {
-    padding-left: 16px;
-    padding-right: 16px;
-  }
-
-  #hero {
-    padding: 60px 0;
-  }
-
-  #hero h1 {
-    font-size: 36px;
-  }
-
-  #hero p {
-    font-size: 18px;
+    padding-left: 18px;
+    padding-right: 18px;
   }
 
   nav ul {
     flex-wrap: wrap;
+    gap: 2px;
+  }
+
+  header .inner {
+    flex-wrap: wrap;
+    gap: 10px;
   }
 }
